@@ -1,0 +1,40 @@
+{
+  lib,
+  python3Packages,
+  fetchPypi,
+  nix-update-script,
+}:
+python3Packages.buildPythonPackage (finalAttrs: {
+  pname = "pyforgejo";
+  version = "2.0.7";
+  pyproject = true;
+
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-gFHXul8ANHfv/3pzrgKGo4wy4+CB2v9NgblCb8B6Cz8=";
+  };
+
+  build-system = with python3Packages; [
+    poetry-core
+  ];
+
+  dependencies = with python3Packages; [
+    httpx
+    pydantic
+    pydantic-core
+    python-dotenv
+  ];
+
+  pythonImportsCheck = [
+    "pyforgejo"
+  ];
+
+  passthru.updateScript = nix-update-script {};
+
+  meta = {
+    description = "A Python client library for accessing the Forgejo API";
+    homepage = "https://pypi.org/project/pyforgejo";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [rein];
+  };
+})
