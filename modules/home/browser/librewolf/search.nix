@@ -26,6 +26,12 @@
       updateInterval = 24 * 60 * 60 * 1000;
       definedAliases = ["@nw"];
     };
+    "Nixpkgs PR Tracker" = {
+      urls = [{template = "https://nixpkgs-tracker.ocfox.me?pr={searchTerms}";}];
+      icon = "https://nixos.org/favicon.ico";
+      updateInterval = 24 * 60 * 60 * 1000;
+      definedAliases = ["@npr"];
+    };
     bing.metaData.hidden = true;
     google.metaData.hidden = true;
     ddg.metaData.hidden = true;

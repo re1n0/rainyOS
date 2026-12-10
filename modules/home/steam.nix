@@ -61,11 +61,13 @@ lib.optionalAttrs os.gaming.steam.enable {
     extendium
     gratitude
     non-steam-playtimes
+    proton-prefix-browser
     protondb
     protondb-status
     recent-chats
     size-on-disk
     steam-native-notifications
+    steam-wrapped
   ];
 
   programs.steam.extensions = [

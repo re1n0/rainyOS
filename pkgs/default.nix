@@ -10,6 +10,5 @@ in
 
     freecad-fix = makePkg final ./freecad-fix;
 
-    winetricks = final.winetricks-git;
     nomm = makePkg final ./nomm;
   }
