@@ -13,7 +13,7 @@ in
 
         jdks = [
           temurin-jre-bin-21
-          temurin-jre-bin
+          temurin-jre-bin-25
         ];
       })
     ];
